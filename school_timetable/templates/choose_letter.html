@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Выбор буквы</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; }
+        button { margin: 5px; padding: 10px; font-size: 18px; width: 60px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Выберите букву для {{ number }} класса</h1>
+    {% for letter in letters %}
+        <a href="/schedule?class_id={{ classes_dict[letter] }}"><button>{{ letter }}</button></a>
+    {% endfor %}
+</body>
+</html>

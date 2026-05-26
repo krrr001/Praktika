@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Выбор класса</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; }
+        button { margin: 5px; padding: 10px; font-size: 18px; width: 60px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Выберите класс</h1>
+    {% for n in numbers %}
+        <a href="/classes/{{ n }}"><button>{{ n }}</button></a>
+    {% endfor %}
+</body>
+</html>

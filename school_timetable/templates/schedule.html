@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Расписание {{ class_name }} класса</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid black; padding: 8px; text-align: left; vertical-align: top; }
+        th { background-color: #f2f2f2; }
+        .nav { margin-bottom: 20px; }
+        button { padding: 10px; margin-right: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/"><button>← Назад</button></a>
+        <a href="/generate_schedule"><button>🎲 Сгенерировать расписание</button></a>
+        <a href="/add_lesson"><button>➕ Добавить урок</button></a>
+        <a href="/delete_lesson"><button>🗑 Удалить урок</button></a>
+        <a href="/schedule?class_id={{ class_id }}&week_offset={{ week_offset - 1 }}"><button>◀ Пред. неделя</button></a>
+        <a href="/schedule?class_id={{ class_id }}&week_offset={{ week_offset + 1 }}"><button>След. неделя ▶</button></a>
+    </div>
+
+    <h2>Расписание {{ class_name }} класса</h2>
+
+    <table>
+        <tr>
+            <th>Время / День</th>
+            {% for day in days %}
+                <th>{{ day.strftime('%d.%m') }}<br>{{ ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'][loop.index0] }}</th>
+            {% endfor %}
+        </tr>
+        {% for slot in range(8) %}
+        <tr>
+            <td><b>{{ slot + 1 }} урок</b></td>
+            {% for day in range(7) %}
+                <td>{{ lessons_week[day][slot] if lessons_week[day][slot] else '—' }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

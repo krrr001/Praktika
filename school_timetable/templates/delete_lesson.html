@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Удалить урок</title>
+    <style>
+        body { font-family: Arial; margin: 30px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid black; padding: 8px; }
+        button { padding: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Удалить урок</h1>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Класс</th>
+            <th>Предмет</th>
+            <th>День</th>
+            <th>Урок</th>
+            <th>Действие</th>
+        </tr>
+        {% for lesson in lessons %}
+        <tr>
+            <td>{{ lesson.id }}</td>
+            <td>{{ lesson.school_class.number }}{{ lesson.school_class.letter }}</td>
+            <td>{{ lesson.subject.name }}</td>
+            <td>{{ ['Пн', 'Вт', 'Ср', 'Чт', 'Пт'][lesson.day] }}</td>
+            <td>{{ lesson.lesson_number }}</td>
+            <td>
+                <form method="post" style="margin:0">
+                    <input type="hidden" name="lesson_id" value="{{ lesson.id }}">
+                    <button type="submit">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/">На главную</a>
+</body>
+</html>

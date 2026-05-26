@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Регистрация</title><style>body{font-family:Arial;margin:50px}</style></head>
+<body>
+    <h2>Регистрация</h2>
+    <form method="post">
+        <p>Логин: <input type="text" name="username" required></p>
+        <p>Пароль: <input type="password" name="password" required></p>
+        <p>Роль:
+            <select name="role">
+                <option value="admin">Завуч (админ)</option>
+                <option value="teacher">Учитель</option>
+            </select>
+        </p>
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+    <a href="/login">Уже есть аккаунт? Войти</a>
+</body>
+</html>
